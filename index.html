@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR UUU🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#141e30,#243b55,#1c1c3c,#2c5364);
+    background-size:400% 400%;
+    animation:bgMove 18s ease infinite;
+    color:white;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+#opening{
+    text-align:center;
+    cursor:pointer;
+    animation:fadeIn 2s ease;
+}
+
+#opening h1{
+    font-size:42px;
+    font-family:'Great Vibes',cursive;
+}
+
+#opening p{
+    margin-top:15px;
+    font-weight:300;
+    opacity:0.8;
+}
+
+#letter{
+    display:none;
+    width:90%;
+    max-width:650px;
+    padding:50px;
+    border-radius:25px;
+    background:rgba(171, 95, 241, 0.08);
+    backdrop-filter:blur(25px);
+    box-shadow:0 0 40px rgba(171, 95, 241, 0.08);
+    animation:zoomIn 1s ease forwards;
+    text-align:center;
+}
+
+#typing{
+    font-size:17px;
+    line-height:1.9;
+    min-height:200px;
+    margin-bottom:30px;
+}
+
+.signature{
+    font-family:'Great Vibes',cursive;
+    font-size:28px;
+    margin-top:20px;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#243b55;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.hug-effect{
+    animation:heartbeat 1s ease infinite;
+    box-shadow:0 0 25px rgba(255,255,255,0.6);
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes zoomIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@media(max-width:480px){
+    #letter{
+        padding:30px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="opening" onclick="openLetter()">
+    <h1>FOR U🤍</h1>
+    <p>klik here bby...</p>
+</div>
+
+<div id="letter">
+    <p id="typing"></p>
+
+    <div class="signature" id="signature">
+        <br>your love
+    </div>
+
+    <button onclick="hug()">🤍</button>
+</div>
+
+<script>
+const message = `Terima kasih banyak yaaa sudah mau bercerita ke akuu.
+Aku sangat senang karena kamu mau menceritakan hal yang sebenarnya itu luka yang menurut aku sangat menyakitkan buat kamu pastinya.
+
+Terima kasih sudah mempercayai aku untuk mendengar cerita kamu yang privat.
+
+I really hope that in the future you will find happiness that can pay for all the wounds and sadness you have felt in the past.
+
+Dan semoga kamu diberikan hati yang lapang untuk bisa berdamai dan hidup lebih bahagia.
+
+Walaupun pasti tetap akan ada badai yang datang, aku berharap kamu bisa melewatinya dengan baik, bahkan lebih kuat dari badai-badai sebelumnya.
+
+Tolong tetap bertahan di segala badai yang datang.
+Keep fighting, bby. I know you can 🤍🫂`;
+
+let i = 0;
+
+function typeEffect(){
+    if(i < message.length){
+        document.getElementById("typing").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeEffect, 30);
+    } else {
+        document.getElementById("signature").style.opacity = "1";
+    }
+}
+
+function openLetter(){
+    document.getElementById("opening").style.display="none";
+    document.getElementById("letter").style.display="block";
+    typeEffect();
+}
+
+function hug(){
+    const letter = document.getElementById("letter");
+    letter.classList.add("hug-effect");
+
+    setTimeout(()=>{
+        letter.classList.remove("hug-effect");
+        alert("Aku peluk kamu erat-erat dari sini 🤍🫂");
+    },2000);
+}
+</script>
+
+</body>
+</html>
